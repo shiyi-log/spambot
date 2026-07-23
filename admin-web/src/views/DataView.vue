@@ -1,0 +1,2 @@
+<script setup lang="ts">import { useQuery } from '@tanstack/vue-query'; import { api } from '../api/client'; const props=defineProps<{endpoint:string,title:string}>(); const {data}=useQuery({queryKey:[props.endpoint],queryFn:async()=>(await api.get(`/${props.endpoint}`)).data})</script>
+<template><div><h1>{{ title }}</h1><el-table :data="data?.items ?? []"><el-table-column v-for="key in Object.keys(data?.items?.[0] ?? {})" :key="key" :prop="key" :label="key"/></el-table></div></template>

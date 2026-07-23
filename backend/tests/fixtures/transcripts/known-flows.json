@@ -1,0 +1,53 @@
+[
+  {
+    "name": "unrestricted thanks",
+    "restriction": "unrestricted",
+    "steps": [
+      {"input": "/start", "message": "message.unrestricted", "reply": "Good news, no limits are currently applied to your account. You’re free as a bird!", "evidence": "exact-current", "state": "unrestricted", "keyboard": [["Cool, thanks"], ["But I can’t message non-contacts!"]]},
+      {"input": "Cool, thanks", "message": "message.thanks", "reply": "No problem. Send /start if you need me again.", "evidence": "exact-current", "state": "terminal", "remove_keyboard": true}
+    ]
+  },
+  {
+    "name": "unrestricted non-contacts yes",
+    "restriction": "unrestricted",
+    "steps": [
+      {"input": "/start", "message": "message.unrestricted", "reply": "Good news, no limits are currently applied to your account. You’re free as a bird!", "evidence": "exact-current", "state": "unrestricted", "keyboard": [["Cool, thanks"], ["But I can’t message non-contacts!"]]},
+      {"input": "But I can’t message non-contacts!", "message": "message.recently_limited_question", "reply": "Has your account been limited recently?", "evidence": "exact-current", "state": "recently_limited_question", "keyboard": [["Yes", "No"]]},
+      {"input": "Yes", "message": "message.recently_limited_yes", "reply": "Sometimes the limitations have after-effects that can last up to 24 hours. Please try again tomorrow!\n\nIt is also possible that you did too many similar actions at once — such limits are temporary and will soon be removed automatically. Please try later or subscribe to Telegram Premium to get less strict limits.", "evidence": "exact-current", "state": "terminal", "remove_keyboard": true}
+    ]
+  },
+  {
+    "name": "unrestricted non-contacts no",
+    "restriction": "unrestricted",
+    "steps": [
+      {"input": "/start", "message": "message.unrestricted", "reply": "Good news, no limits are currently applied to your account. You’re free as a bird!", "evidence": "exact-current", "state": "unrestricted", "keyboard": [["Cool, thanks"], ["But I can’t message non-contacts!"]]},
+      {"input": "But I can’t message non-contacts!", "message": "message.recently_limited_question", "reply": "Has your account been limited recently?", "evidence": "exact-current", "state": "recently_limited_question", "keyboard": [["Yes", "No"]]},
+      {"input": "No", "message": "message.recently_limited_no", "reply": "It is possible that you did too many similar actions at once — such limits are temporary and will soon be removed automatically. Please try later or subscribe to Telegram Premium to get less strict limits.", "evidence": "exact-current", "state": "terminal", "remove_keyboard": true}
+    ]
+  },
+  {
+    "name": "limited why reported more",
+    "restriction": "limited_until",
+    "context": {"display_name": "Test User", "limited_until_utc": "5 Feb 2026, 04:21 UTC"},
+    "steps": [
+      {"input": "/start", "message": "message.limited", "reply": "Dear Test User,\nI’m afraid some Telegram users found your messages annoying and forwarded them to our team of moderators for inspection. The moderators have confirmed the report and your account is now limited until 5 Feb 2026, 04:21 UTC.\n\nWhile the account is limited, you will not be able to do certain things on Telegram, like writing to strangers who haven’t contacted you first or adding them to groups and channels.\n\nYour account will be automatically released on 5 Feb 2026, 04:21 UTC. Please note, that if you keep doing what got you limited and users report you again, the limitations will last longer next time.", "evidence": "exact-history", "state": "limited", "keyboard": [["OK"], ["Why was I reported?"], ["I was wrong, please release me now"]]},
+      {"input": "Why was I reported?", "message": "message.why_reported", "reply": "People usually don’t like it when strangers contact them — so they will report you if they find your messages annoying. And if our moderators confirm the report, your account will be limited. Please only contact people if you're sure that they are expecting messages from you.", "evidence": "exact-history", "state": "why_reported", "keyboard": [["I understand, thanks"], ["Tell me more"]]},
+      {"input": "Tell me more", "message": "message.tell_me_more", "reply": "It really doesn‘t matter what you send, as long as the receivers find it unwelcome. It could have been a photo, an invite link or a chain letter. Please only send messages when you are sure people won’t mind getting them.\n\nAs a general rule, people don’t like receiving unsolicited advertisements, links, invite links to groups or channels, random photos and, above all, anything related to commerce or promotion of any kind.\n\nOur moderators check all reports, so if you send annoying content to strangers you will be blocked.", "evidence": "exact-history", "state": "terminal", "remove_keyboard": true}
+    ]
+  },
+  {
+    "name": "unknown status",
+    "restriction": "unknown",
+    "steps": [
+      {"input": "/start", "message": "message.status_unavailable", "reply": "I can’t check your account status right now. Please try again later.", "evidence": "project-owned", "state": "terminal", "remove_keyboard": true}
+    ]
+  },
+  {
+    "name": "invalid historical button",
+    "restriction": "unrestricted",
+    "steps": [
+      {"input": "/start", "message": "message.unrestricted", "reply": "Good news, no limits are currently applied to your account. You’re free as a bird!", "evidence": "exact-current", "state": "unrestricted", "keyboard": [["Cool, thanks"], ["But I can’t message non-contacts!"]]},
+      {"input": "Why was I reported?", "message": "message.generic_intro", "reply": "Hello! I’m an unofficial account status assistant. I can explain the status recorded by this service and what it means. Send /start to begin.", "evidence": "project-owned", "state": "terminal", "remove_keyboard": true}
+    ]
+  }
+]

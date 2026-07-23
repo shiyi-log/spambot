@@ -1,0 +1,15 @@
+.git
+.env
+.env.deploy
+data
+attachments
+backend/.venv
+backend/.pytest_cache
+backend/.ruff_cache
+backend/__pycache__
+backend/**/*.pyc
+admin-web/node_modules
+admin-web/dist
+admin-web/test-results
+admin-web/playwright-report
+admin-web/*.tsbuildinfo

@@ -1,0 +1,20 @@
+import { expect, test } from '@playwright/test'
+
+test('real API login, draft save, and publish workflow', async ({ page }) => {
+  test.skip(!process.env.LIVE_API, 'requires the local FastAPI verification server')
+  await page.goto('/login')
+  await page.getByLabel('账号').fill('admin')
+  await page.getByLabel('密码').fill(process.env.LIVE_ADMIN_PASSWORD ?? 'test-password')
+  await page.getByRole('button', { name: '登录' }).click()
+  await expect(page).toHaveURL(/workspace\/overview/)
+  await page.goto('/workspace/content')
+  const editor = page.locator('textarea').first()
+  await editor.fill(`Integration test message ${Date.now()}`)
+  await editor.locator('xpath=ancestor::article').getByRole('button', { name: '保存草稿' }).click()
+  await expect(page.getByText('草稿已保存')).toBeVisible()
+  await page.getByRole('button', { name: /发布 \(1\)/ }).click()
+  await page.getByRole('dialog', { name: '确认发布' }).getByRole('button', { name: '确认发布' }).click()
+  await expect(page.getByText(/已发布 v\d+，新会话立即生效/)).toBeVisible()
+  await page.reload()
+  await expect(page.locator('textarea').first()).toHaveValue(/Integration test message/)
+})
