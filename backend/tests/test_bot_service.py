@@ -75,7 +75,8 @@ async def test_conversation_collects_user_without_overwriting_restriction() -> N
             select(TelegramUserRestriction).where(TelegramUserRestriction.telegram_user_id == 88)
         )
         assert item is not None
-        assert item.display_name == "First Name" and item.kind == "unknown"
+        assert item.display_name == "First Name" and item.kind == "limited_until"
+        assert item.limited_until is not None
         item.kind = "limited_until"
         item.internal_reason = "admin decision"
         await session.commit()

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import uuid
 from dataclasses import dataclass
+from datetime import timedelta
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
@@ -110,7 +111,10 @@ class ConversationService:
             if item is None:
                 session.add(
                     TelegramUserRestriction(
-                        telegram_user_id=telegram_user_id, display_name=display_name, kind="unknown"
+                        telegram_user_id=telegram_user_id,
+                        display_name=display_name,
+                        kind="limited_until",
+                        limited_until=now_utc() + timedelta(days=7),
                     )
                 )
             elif item.display_name != display_name:

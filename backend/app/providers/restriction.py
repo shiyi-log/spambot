@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from datetime import UTC
 from pathlib import Path
 from typing import Protocol
 
@@ -26,7 +27,10 @@ class DatabaseRestrictionProvider:
             )
             if item is None:
                 return RestrictionStatus(RestrictionKind.UNKNOWN)
-            return RestrictionStatus(RestrictionKind(item.kind), item.limited_until)
+            limited_until = item.limited_until
+            if limited_until is not None and limited_until.tzinfo is None:
+                limited_until = limited_until.replace(tzinfo=UTC)
+            return RestrictionStatus(RestrictionKind(item.kind), limited_until)
 
 
 class FixtureRestrictionProvider:
