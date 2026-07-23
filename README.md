@@ -44,7 +44,7 @@ Behavioral evidence and outstanding live acceptance are documented in `docs/pari
 Requirements: Docker with the Compose plugin, Git, `curl`, and `openssl` for the first deployment.
 
 ```bash
-git clone https://github.com/shiyi-log/spambot.git
+git clone https://github.com/cnshiyi/spambot.git
 cd spambot
 ./scripts/deploy.sh
 ```
