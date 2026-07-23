@@ -4,6 +4,8 @@ Independent, unofficial Telegram account-status assistant with a FastAPI managem
 
 The console manages Telegram test-user restrictions, every reply and button label, content drafts/releases/rollback, administrators, audit logs, runtime settings, and evidence boundaries. Stable keys remain immutable while display copy is versioned.
 
+中文操作、内容发布、附件配置和服务器维护说明见 [`docs/user-guide.zh-CN.md`](docs/user-guide.zh-CN.md)。
+
 ## Local development
 
 Backend:
